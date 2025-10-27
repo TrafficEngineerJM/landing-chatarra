@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatarra Digital - Jonathan Morán</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#FFC107',
+                        'secondary': '#0D47A1',
+                        'bg-dark': '#1A1A1A',
+                        'bg-medium': '#2C2C2C',
+                        'text-high': '#FFFFFF',
+                        'text-low': '#B0BEC5',
+                        'success': '#4CAF50',
+                        'error': '#F44336',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Roboto', 'sans-serif'], // Usado como secundario
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        /* Estilo para hacer que el iframe del video mantenga el ratio 16:9 */
+        .video-responsive {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            width: 100%;
+        }
+        .video-responsive iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 0.5rem; /* Mantener bordes redondeados */
+        }
+    </style>
+</head>
+<body class="bg-bg-dark text-text-low font-sans antialiased">
+    
+    <header class="bg-bg-medium text-text-high py-4 px-8 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-xl font-extrabold text-primary tracking-widest">CHATARRA DIGITAL</a>
+            
+            <nav class="hidden md:flex space-x-6 text-sm">
+                <a href="#solucion" class="hover:text-primary transition">Solución</a>
+                <a href="#resultados" class="hover:text-primary transition">Resultados</a>
+                <a href="#proceso" class="hover:text-primary transition">Mi Método</a>
+                <a href="#contacto" class="hover:text-primary transition">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="hero" class="bg-bg-dark pt-16 pb-24 px-4 md:px-8 relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 w-64 h-64 bg-primary opacity-20 transform rotate-45 -translate-y-1/2 translate-x-1/2 hidden md:block"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary opacity-10 transform -rotate-12 translate-y-1/2 -translate-x-1/2 hidden md:block"></div>
+
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+                
+                <div class="md:order-1 order-2"> 
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-text-high mb-4 leading-tight">
+                        Mientras Tu Camión Rueda con el Megáfono... <span class="text-primary">Tu Competencia Carga Chatarra Todos los Días.</span>
+                    </h1>
+                    <h2 class="text-xl md:text-2xl font-semibold text-text-low mb-8">
+                        Deja de gastar gasolina y frustrarte con anuncios genéricos en Meta. Te entrego proveedores de metal por kilo *listos para vender* en tu WhatsApp. Garantizado.
+                    </h2>
+                    
+                    <a href="https://wa.me/56965702111?text=Hola%20Jonathan,%20estoy%20interesado%20en%20tu%20servicio%20de%20Traffic%20para%20chatarra%20y%20quiero%20dejar%20de%20perder%20dinero%20en%20Meta."
+                       class="inline-flex items-center justify-center w-full md:w-auto bg-primary text-bg-dark text-lg font-bold py-4 px-8 rounded-lg shadow-2xl transition transform hover:scale-105 duration-300">
+                        
+                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.35 4.96l-.97 3.52 3.61-.95c1.45.8 3.09 1.25 4.92 1.25 5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zm0 18c-1.63 0-3.21-.45-4.57-1.3l-.33-.2-.34.1 3.55.93-.97 3.53 3.61-.95c1.45.8 3.09 1.25 4.92 1.25 4.54 0 8.24-3.7 8.24-8.24s-3.7-8.24-8.24-8.24-8.24 3.7-8.24 8.24c0 4.54 3.7 8.24 8.24 8.24zm3.93-6.6c-.19-.1-.6-.31-.69-.35s-.16-.06-.23.06c-.08.11-.27.35-.33.42s-.1.08-.19.03c-.64-.24-1.36-.67-2.06-1.37-.51-.51-.85-1.12-1.04-1.74-.02-.08-.02-.15-.02-.23.04-.08.08-.16.12-.22.09-.09.18-.21.27-.32s.18-.2.24-.31c.06-.11.03-.21-.01-.32-.04-.1-.13-.23-.23-.35s-.2-.22-.31-.32c-.08-.09-.17-.18-.23-.27-.08-.1-.16-.07-.23-.07-.08 0-.17-.03-.23.01-.15.08-.43.43-.51.52-.08.1-.16.2-.24.32-.08.12-.14.26-.14.41s.03.3.06.44c.16.8.54 1.54 1.13 2.13s1.33.97 2.13 1.13c.14.03.29.06.44.06.15 0 .28-.03.38-.07.12-.04.2-.09.28-.18.06-.08.12-.17.16-.27.04-.11.08-.2.08-.31s-.04-.2-.08-.28z"/>
+                        </svg>
+                        ¡Basta de Megáfonos! Hablemos por WhatsApp
+                    </a>
+                </div>
+                
+                <div class="md:order-2 order-1 flex justify-center items-center p-8 bg-bg-medium rounded-xl shadow-2xl relative">
+                    <!-- CONTENEDOR RESPONSIVE DEL VIDEO DE GOOGLE DRIVE (FORMATO EMBED) -->
+                    <div class="video-responsive w-full">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1Hec3-iynmqYXmiLJipXXRUxzf9JoOEQt/preview" 
+                            frameborder="0" 
+                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="solucion" class="bg-bg-medium py-16 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl font-semibold text-text-high mb-12 text-center">
+                    La Frustración es Real: Por Qué Facebook Te Está <span class="text-primary">Cobrando de Más</span> y No Vale la Pena.
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    
+                    <div class="space-y-6">
+                        <p class="text-lg text-text-low">
+                            La mayoría de emprendedores de chatarra sienten que Meta les cobra excesivamente. ¿La verdad? <strong class="text-error">No es Meta, es la estrategia.</strong> Cuando lanzas campañas desde el botón de WhatsApp:
+                        </p>
+                        
+                        <div class="flex items-start space-x-4">
+                            <span class="text-error text-2xl font-bold">❌</span>
+                            <p class="text-lg">No defines presupuesto óptimo <strong class="text-text-high">(pagas de más).</strong></p>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <span class="text-error text-2xl font-bold">❌</span>
+                            <p class="text-lg">No segmentas a los dueños de talleres, <strong class="text-text-high">solo a curiosos.</strong></p>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <span class="text-error text-2xl font-bold">❌</span>
+                            <p class="text-lg">Usas creativos que solo dicen 'Se compra cachureo', que no conectan con la persona correcta.</p>
+                        </div>
+                        <p class="text-lg text-text-high font-bold pt-4">
+                            El resultado es simple: <span class="text-error">desperdicio de dinero, clics caros y camiones vacíos.</span>
+                        </p>
+                    </div>
+
+                    
+                    <div class="p-6 bg-bg-dark rounded-xl shadow-xl border border-secondary">
+                        <h3 class="text-xl font-semibold text-text-high mb-4">CLICKS CAROS = Desperdicio de Dinero</h3>
+                        <div class="h-64 flex justify-center items-center">
+                            
+                            <svg class="w-full h-full" viewBox="0 0 100 50">
+                                <polyline fill="none" stroke="#F44336" stroke-width="2" points="5,45 20,35 40,40 60,30 80,45 95,20" />
+                                <text x="5" y="49" fill="#F44336" font-size="5">Inversión</text>
+                                <text x="90" y="15" fill="#F44336" font-size="5">Costo Alto</text>
+                                <text x="45" y="25" fill="#F44336" font-size="7">📈</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="comparacion" class="bg-bg-dark py-16 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl font-semibold text-text-high mb-12 text-center">
+                    Método 1995 Fallido vs. <span class="text-primary">Mi Sistema Jonathan Morán:</span> Elige tu Estrategia de Crecimiento.
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <div class="p-8 bg-bg-medium rounded-xl shadow-lg border-t-4 border-error md:col-span-1 col-span-3">
+                        <h3 class="text-2xl font-bold text-error mb-4">Estrategia del Megáfono (Dolor)</h3>
+                        <ul class="space-y-3 text-text-low">
+                            <li class="flex items-center"><span class="text-error mr-3">❌</span> Gasto diario en gasolina y mantenimiento del camión.</li>
+                            <li class="flex items-center"><span class="text-error mr-3">❌</span> Clientes: Cualquier persona que escuche la pista pregrabada ('cachureo').</li>
+                            <li class="flex items-center"><span class="text-error mr-3">❌</span> Resultado: Pérdida de tiempo, rodar por toda la ciudad, frustración.</li>
+                            <li class="flex items-center"><span class="text-error mr-3">❌</span> La competencia siempre tiene más material para comprar.</li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="flex justify-center items-center col-span-3 md:col-span-1">
+                        <span class="text-4xl font-bold text-primary py-4 md:py-0">VS</span>
+                    </div>
+
+                    
+                    <div class="p-8 bg-bg-medium rounded-xl shadow-lg border-t-4 border-success md:col-span-1 col-span-3">
+                        <h3 class="text-2xl font-bold text-success mb-4">Mi Sistema Digital (Solución)</h3>
+                        <ul class="space-y-3 text-text-high">
+                            <li class="flex items-center"><span class="text-success mr-3">✅</span> Presupuesto digital optimizado y eficiente.</li>
+                            <li class="flex items-center"><span class="text-success mr-3">✅</span> Proveedores de dueños de alto valor (talleres, constructoras).</li>
+                            <li class="flex items-center"><span class="text-success mr-3">✅</span> <strong class="text-primary">Carga diaria garantizada</strong> de material.</li>
+                            <li class="flex items-center"><span class="text-success mr-3">✅</span> Eres el primero en comprar el material.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#contacto" class="inline-flex items-center bg-secondary text-text-high text-lg font-bold py-3 px-8 rounded-lg shadow-md transition hover:bg-primary hover:text-bg-dark">
+                        QUIERO VER MI RUTA DIGITAL AL ÉXITO
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="resultados" class="bg-bg-medium py-16 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl font-semibold text-text-high mb-12 text-center">
+                    De Cero a Carga Diaria: <span class="text-primary">5 Clientes</span> en el Rubro de Chatarra que Hoy Tienen Material Todos los Días.
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <div class="p-6 bg-bg-dark rounded-xl border border-bg-medium shadow-lg hover:border-primary transition duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-primary text-3xl font-bold">📈</span>
+                            <h3 class="text-xl font-semibold text-text-high">Aumento de Contactos</h3>
+                        </div>
+                        <p class="text-4xl font-extrabold text-success mb-2">+250%</p>
+                        <p class="text-text-low">en contactos calificados en los primeros 60 días de campaña.</p>
+                    </div>
+
+                    
+                    <div class="p-6 bg-bg-dark rounded-xl border border-bg-medium shadow-lg hover:border-primary transition duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-primary text-3xl font-bold">💬</span>
+                            <h3 class="text-xl font-semibold text-text-high">Proveedores Listos</h3>
+                        </div>
+                        <p class="text-4xl font-extrabold text-text-high mb-2">422</p>
+                        <p class="text-text-low">Contactos directos en WhatsApp listos para negociar en 90 días (Cliente A).</p>
+                    </div>
+
+                    
+                    <div class="p-6 bg-bg-dark rounded-xl border border-bg-medium shadow-lg hover:border-primary transition duration-300">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-primary text-3xl font-bold">💰</span>
+                            <h3 class="text-xl font-semibold text-text-high">Ahorro en Publicidad</h3>
+                        </div>
+                        <p class="text-4xl font-extrabold text-success mb-2">-40%</p>
+                        <p class="text-text-low">Reducción del Costo por Mensaje (CPM) al eliminar clics no calificados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="proceso" class="bg-bg-dark py-16 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl font-semibold text-text-high mb-12 text-center">
+                    ¿Cómo Funciona Mi Servicio? <span class="text-primary">El Mecanismo de Precisión</span>
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    
+                    
+                    <div class="space-y-4">
+                        <div class="mx-auto w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4">
+                            <span class="text-primary text-3xl font-bold">1</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-high">Auditoría de Nicho y Presupuesto</h3>
+                        <p class="text-text-low">
+                            Ajustamos tu presupuesto de Meta para que solo pague por contactos <strong class="text-primary">calificados</strong> (Adiós a los 'cachureos' sin valor).
+                        </p>
+                    </div>
+                    
+                    
+                    <div class="hidden md:flex justify-center items-center text-primary text-2xl font-bold">
+                        →
+                    </div>
+                    
+                    
+                    <div class="space-y-4">
+                        <div class="mx-auto w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4">
+                            <span class="text-primary text-3xl font-bold">2</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-high">Creativos que Conectan</h3>
+                        <p class="text-text-low">
+                            Diseño la imagen/video perfecto que habla directamente con el dueño de un taller o el encargado de bodega, no con el curioso.
+                        </p>
+                    </div>
+
+                    
+                    <div class="md:hidden flex justify-center items-center text-primary text-2xl font-bold py-4">
+                        ↓
+                    </div>
+                    
+                    
+                    <div class="space-y-4 md:col-span-1 md:col-start-3 md:row-start-1">
+                        <div class="mx-auto w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4">
+                            <span class="text-primary text-3xl font-bold">3</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-high">Proveedores en tu WhatsApp</h3>
+                        <p class="text-text-low">
+                            Superviso y optimizo las campañas para que tú te dediques a negociar. Recibe contactos listos en tu línea <strong class="text-primary">+56965702111</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="experto" class="bg-bg-medium py-16 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 items-center p-8 bg-bg-dark rounded-xl shadow-2xl border border-secondary">
+                
+                <div class="md:w-1/3 text-center md:text-left flex-shrink-0">
+                    
+                    <!-- LÍNEA DE IMAGEN ACTUALIZADA CON URL DIRECTA DE IMGUR -->
+                    <img src="https://i.imgur.com/vW5OgIm.jpg" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/200x200/FFC107/1A1A1A?text=¡FOTO+NO+CARGADA!+Usar+URL+directa';"
+                         alt="Jonathan Morán, Ingeniero Informático" 
+                         class="rounded-full mx-auto md:mx-0 mb-4 border-4 border-primary shadow-xl w-48 h-48 object-cover">
+                    <h3 class="text-2xl font-bold text-text-high">Jonathan Morán</h3>
+                    <p class="text-lg text-text-low">Ingeniero en Informática, <br>Experto en Marketing Digital.</p>
+                </div>
+
+                
+                <div class="md:w-2/3 space-y-4">
+                    <h2 class="text-3xl font-semibold text-text-high">
+                        Soy <span class="text-primary">Tu Socio Estratégico Anti-Megáfono.</span>
+                    </h2>
+                    <p class="text-lg text-text-low">
+                        No soy una agencia impersonal. Al trabajar conmigo directamente (sin grandes estructuras), obtienes un <strong class="text-primary">servicio 100% personalizado</strong>, optimización diaria y <strong class="text-primary">precios más accesibles</strong>, enfocado únicamente en la compra de chatarra.
+                    </p>
+                    <p class="text-lg text-text-low font-semibold">
+                        Mi experiencia técnica asegura que tu inversión digital sea precisa y rentable. Tu éxito es mi única métrica.
+                    </p>
+                    <a href="https://wa.me/56965702111?text=Quiero%20saber%20más%20sobre%20el%20servicio%20personalizado."
+                       class="inline-block bg-primary text-bg-dark text-md font-bold py-2 px-6 rounded-lg transition hover:shadow-lg">
+                        ¡Hablemos Directo (WhatsApp)!
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="contacto" class="bg-bg-dark py-20 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl font-extrabold text-text-high mb-12">
+                    ¿Listo para <span class="text-primary">Dejar de Perder</span> y Empezar a Cargar?
+                </h2>
+                
+                <div class="flex flex-col md:flex-row justify-center items-stretch gap-10">
+                    
+                    
+                    <div class="bg-bg-medium p-8 rounded-xl shadow-2xl border-l-8 border-primary md:w-1/2">
+                        <h3 class="text-2xl font-bold text-text-high mb-6">La Vía Rápida: WhatsApp</h3>
+                        <p class="text-lg text-text-low mb-8">
+                            Para una respuesta inmediata y empezar el diagnóstico Anti-Megáfono hoy mismo.
+                        </p>
+                        <a href="https://wa.me/56965702111?text=¡Basta%20de%20Megáfonos!%20Quiero%20cargar%20mi%20camión%20todos%20los%20días."
+                           class="inline-flex items-center justify-center w-full bg-primary text-bg-dark text-xl font-bold py-4 px-8 rounded-lg shadow-2xl transition transform hover:scale-[1.02] duration-300">
+                            
+                            <svg class="w-7 h-7 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.35 4.96l-.97 3.52 3.61-.95c1.45.8 3.09 1.25 4.92 1.25 5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zm0 18c-1.63 0-3.21-.45-4.57-1.3l-.33-.2-.34.1 3.55.93-.97 3.53 3.61-.95c1.45.8 3.09 1.25 4.92 1.25 4.54 0 8.24-3.7 8.24-8.24s-3.7-8.24-8.24-8.24-8.24 3.7-8.24 8.24c0 4.54 3.7 8.24 8.24 8.24zm3.93-6.6c-.19-.1-.6-.31-.69-.35s-.16-.06-.23.06c-.08.11-.27.35-.33.42s-.1.08-.19.03c-.64-.24-1.36-.67-2.06-1.37-.51-.51-.85-1.12-1.04-1.74-.02-.08-.02-.15-.02-.23.04-.08.08-.16.12-.22.09-.09.18-.21.27-.32s.18-.2.24-.31c.06-.11.03-.21-.01-.32-.04-.1-.13-.23-.23-.35s-.2-.22-.31-.32c-.08-.09-.17-.18-.23-.27-.08-.1-.16-.07-.23-.07-.08 0-.17-.03-.23.01-.15.08-.43.43-.51.52-.08.1-.16.2-.24.32-.08.12-.14.26-.14.41s.03.3.06.44c.16.8.54 1.54 1.13 2.13s1.33.97 2.13 1.13c.14.03.29.06.44.06.15 0 .28-.03.38-.07.12-.04.2-.09.28-.18.06-.08.12-.17.16-.27.04-.11.08-.2.08-.31s-.04-.2-.08-.28z"/>
+                            </svg>
+                            ¡Basta de Megáfonos! Quiero Cargar Mi Camión
+                        </a>
+                        <p class="text-sm text-text-low mt-4 font-bold">Llamada/WhatsApp: +56965702111</p>
+                    </div>
+
+                    
+                    <div class="bg-bg-medium p-8 rounded-xl shadow-2xl border-l-8 border-secondary md:w-1/2">
+                        <h3 class="text-2xl font-bold text-text-high mb-6">Opción Alternativa: Diagnóstico por Email</h3>
+                        <p class="text-lg text-text-low mb-6">
+                            Llena este formulario si prefieres que te enviemos un análisis primero.
+                        </p>
+                        
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Tu Nombre Completo" required class="w-full p-3 rounded-md bg-bg-dark border border-secondary focus:border-primary focus:outline-none text-text-high">
+                            <input type="email" placeholder="Correo Electrónico" required class="w-full p-3 rounded-md bg-bg-dark border border-secondary focus:border-primary focus:outline-none text-text-high">
+                            <select class="w-full p-3 rounded-md bg-bg-dark border border-secondary focus:border-primary focus:outline-none text-text-low appearance-none">
+                                <option value="" disabled selected>Presupuesto Mensual de Meta (aprox.)</option>
+                                <option value="0">Menos de $100 / mes</option>
+                                <option value="1">Entre $100 y $300 / mes</option>
+                                <option value="2">Más de $300 / mes</option>
+                            </select>
+                            <textarea placeholder="Comentario o problema principal" rows="3" class="w-full p-3 rounded-md bg-bg-dark border border-secondary focus:border-primary focus:outline-none text-text-high"></textarea>
+                            <button type="submit" class="w-full bg-secondary text-text-high font-bold py-3 rounded-lg hover:bg-primary hover:text-bg-dark transition">
+                                Enviar Diagnóstico
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-bg-medium text-text-low text-center py-6 px-4 text-sm">
+        <p>&copy; 2025 Chatarra Digital. Servicio de Jonathan Morán, Ingeniero Informático.</p>
+        <p class="mt-1">Estrategia de Precisión para el Rubro de Compra de Chatarra.</p>
+    </footer>
+
+</body>
+</html>
